@@ -1,0 +1,17 @@
+2026-06-04 21:15:21,280 | INFO | ==================================================
+2026-06-04 21:15:21,280 | INFO | Pipeline started: 2026-06-04T21:15:21.280027
+2026-06-04 21:15:21,286 | INFO | Loading GL data
+2026-06-04 21:15:21,377 | INFO | Debits: -720000 | Credits: 1750000
+2026-06-04 21:15:21,377 | INFO | Calling AI API
+2026-06-04 21:15:21,377 | INFO | Exporting Excel to Financial_Report.xlsx
+2026-06-04 21:15:21,377 | INFO | Exporting PDF to Management_Report.pdf
+2026-06-04 21:15:21,377 | INFO | Sending email to erastus.kaiba@ncbagroup.com
+2026-06-04 21:15:21,377 | INFO | Pipeline completed successfully
+2026-06-04 21:23:13,504 | INFO | ==================================================
+2026-06-04 21:23:13,504 | INFO | Pipeline started: 2026-06-04T21:23:13.504104
+2026-06-04 21:23:13,508 | INFO | Loading GL data
+2026-06-04 21:23:13,508 | ERROR | Pipeline FAILED: name 'combined_gl' is not defined
+Traceback (most recent call last):
+  File "C:\Users\erastus.kaiba\Documents\Moringa_DS\DS PRACTICE\Module 1 Simulating an ERP  Accounting System\run_pipeline.py", line 48, in run_pipeline
+    missing = combined_gl[combined_gl['Category'].isna()]
+NameError: name 'combined_gl' is not defined
