@@ -15,3 +15,38 @@ Traceback (most recent call last):
   File "C:\Users\erastus.kaiba\Documents\Moringa_DS\DS PRACTICE\Module 1 Simulating an ERP  Accounting System\run_pipeline.py", line 48, in run_pipeline
     missing = combined_gl[combined_gl['Category'].isna()]
 NameError: name 'combined_gl' is not defined
+2026-06-04 21:28:47,767 | INFO | ==================================================
+2026-06-04 21:28:47,769 | INFO | Pipeline started: 2026-06-04T21:28:47.769448
+2026-06-04 21:28:47,770 | INFO | Loading GL data
+2026-06-04 21:28:47,773 | INFO | Debits: -720000 | Credits: 1750000
+2026-06-04 21:28:47,773 | INFO | Calling AI API
+2026-06-04 21:28:47,773 | INFO | Exporting Excel to Financial_Report.xlsx
+2026-06-04 21:28:47,773 | INFO | Exporting PDF to Management_Report.pdf
+2026-06-04 21:28:47,773 | INFO | Sending email to erastus.kaiba@ncbagroup.com
+2026-06-04 21:28:47,773 | INFO | Pipeline completed successfully
+2026-06-04 21:32:12,286 | INFO | ==================================================
+2026-06-04 21:32:12,286 | INFO | Pipeline started: 2026-06-04T21:32:12.286959
+2026-06-04 21:32:12,286 | INFO | Loading GL data
+2026-06-04 21:32:12,286 | ERROR | Pipeline FAILED: name 'combined_gl' is not defined
+Traceback (most recent call last):
+  File "C:\Users\erastus.kaiba\Documents\Moringa_DS\DS PRACTICE\Module 1 Simulating an ERP  Accounting System\run_pipeline.py", line 48, in run_pipeline
+    missing = combined_gl[combined_gl['Category'].isna()]
+NameError: name 'combined_gl' is not defined
+2026-06-04 21:35:12,208 | INFO | ============================================================
+2026-06-04 21:35:12,216 | INFO | run_pipeline: started at 2026-06-04T21:35:12.216765
+2026-06-04 21:35:12,218 | INFO | load_data: building GL data
+2026-06-04 21:35:12,234 | INFO | load_data: 7 rows loaded
+2026-06-04 21:35:12,237 | INFO | transform_data: merging COA and building P&L
+2026-06-04 21:35:12,273 | INFO | transform_data: P&L and variance built successfully
+2026-06-04 21:35:12,273 | INFO | validate_data: running checks
+2026-06-04 21:35:12,286 | INFO | validate_data: credits=1750000 debits=-720000
+2026-06-04 21:35:12,286 | INFO | generate_commentary: calling AI API
+2026-06-04 21:35:24,629 | INFO | HTTP Request: POST https://router.huggingface.co/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-04 21:35:24,637 | INFO | generate_commentary: commentary received (1160 chars)
+2026-06-04 21:35:24,642 | INFO | export_excel: writing to Financial_Report.xlsx
+2026-06-04 21:35:24,774 | INFO | export_excel: saved Financial_Report.xlsx
+2026-06-04 21:35:24,774 | INFO | export_pdf: writing to Management_Report.pdf
+2026-06-04 21:35:24,796 | INFO | export_pdf: saved Management_Report.pdf
+2026-06-04 21:35:24,796 | INFO | send_email: preparing email to erastus.kaiba@ncbagroup.com
+2026-06-04 21:35:24,796 | WARNING | send_email: SMTP_PASSWORD not set, skipping email
+2026-06-04 21:35:24,796 | INFO | run_pipeline: completed successfully
