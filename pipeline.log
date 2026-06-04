@@ -50,3 +50,21 @@ NameError: name 'combined_gl' is not defined
 2026-06-04 21:35:24,796 | INFO | send_email: preparing email to erastus.kaiba@ncbagroup.com
 2026-06-04 21:35:24,796 | WARNING | send_email: SMTP_PASSWORD not set, skipping email
 2026-06-04 21:35:24,796 | INFO | run_pipeline: completed successfully
+2026-06-04 22:03:14,405 | INFO | ============================================================
+2026-06-04 22:03:14,405 | INFO | run_pipeline: started at 2026-06-04T22:03:14.405681
+2026-06-04 22:03:14,405 | INFO | load_data: building GL data
+2026-06-04 22:03:14,421 | INFO | load_data: 7 rows loaded
+2026-06-04 22:03:14,434 | INFO | transform_data: merging COA and building P&L
+2026-06-04 22:03:14,459 | INFO | transform_data: P&L and variance built successfully
+2026-06-04 22:03:14,459 | INFO | validate_data: running checks
+2026-06-04 22:03:14,463 | INFO | validate_data: credits=1750000 debits=-720000
+2026-06-04 22:03:14,463 | INFO | generate_commentary: calling AI API
+2026-06-04 22:03:32,024 | INFO | HTTP Request: POST https://router.huggingface.co/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-04 22:03:32,035 | INFO | generate_commentary: commentary received (967 chars)
+2026-06-04 22:03:32,043 | INFO | export_excel: writing to Financial_Report.xlsx
+2026-06-04 22:03:32,228 | INFO | export_excel: saved Financial_Report.xlsx
+2026-06-04 22:03:32,228 | INFO | export_pdf: writing to Management_Report.pdf
+2026-06-04 22:03:32,256 | INFO | export_pdf: saved Management_Report.pdf
+2026-06-04 22:03:32,264 | INFO | send_email: preparing email to erastus.kaiba@ncbagroup.com
+2026-06-04 22:03:34,543 | INFO | send_email: sent via Outlook
+2026-06-04 22:03:34,612 | INFO | run_pipeline: completed successfully

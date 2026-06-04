@@ -657,79 +657,79 @@ def send_email(pdf_path, excel_path, commentary):
         f"--- AI Commentary ---\n{commentary}\n\n"
         f"Regards,\nAccounting Automation Pipeline"
     )
-
-    # ── OPTION A: Outlook ─────────────────────────────────────────────────────
-    # Uncomment this block if you are on Windows with Outlook installed.
-    # Comment out Option B below if you use this.
-
-    # try:
-    #     import win32com.client
-    #     outlook = win32com.client.Dispatch("Outlook.Application")
-    #     mail    = outlook.CreateItem(0)    # 0 = MailItem
-    #     mail.To      = EMAIL_TO
-    #     mail.Subject = EMAIL_SUBJECT
-    #     mail.Body    = email_body
-    #     # Outlook requires ABSOLUTE paths (not relative like "report.xlsx")
-    #     mail.Attachments.Add(os.path.abspath(pdf_path))
-    #     mail.Attachments.Add(os.path.abspath(excel_path))
-    #     mail.Send()
-    #     log.info("send_email: sent via Outlook")
-    #     print(f"  ✅ Email sent via Outlook to: {EMAIL_TO}")
-    #     return
-    # except ImportError:
-    #     log.info("send_email: win32com not available, trying SMTP")
-
-    # ── OPTION B: SMTP (active) ───────────────────────────────────────────────
-    if not SMTP_PASS:
-        log.warning("send_email: SMTP_PASSWORD not set, skipping email")
-        print(f"  ⚠️  SMTP_PASSWORD not in .env — email skipped")
+# 
+    #── OPTION A: Outlook ─────────────────────────────────────────────────────
+    #Uncomment this block if you are on Windows with Outlook installed.
+    #Comment out Option B below if you use this.
+# 
+    try:
+        import win32com.client
+        outlook = win32com.client.Dispatch("Outlook.Application")
+        mail    = outlook.CreateItem(0)    # 0 = MailItem
+        mail.To      = EMAIL_TO
+        mail.Subject = EMAIL_SUBJECT
+        mail.Body    = email_body
+        # Outlook requires ABSOLUTE paths (not relative like "report.xlsx")
+        mail.Attachments.Add(os.path.abspath(pdf_path))
+        mail.Attachments.Add(os.path.abspath(excel_path))
+        mail.Send()
+        log.info("send_email: sent via Outlook")
+        print(f"  ✅ Email sent via Outlook to: {EMAIL_TO}")
         return
+    except ImportError:
+        log.info("send_email: win32com not available, trying SMTP")
+# 
+    # ── OPTION B: SMTP (active) ───────────────────────────────────────────────
+    # if not SMTP_PASS:
+        # log.warning("send_email: SMTP_PASSWORD not set, skipping email")
+        # print(f"  ⚠️  SMTP_PASSWORD not in .env — email skipped")
+        # return
 
-    import smtplib
-    from email.mime.multipart import MIMEMultipart  # Email with multiple parts
-    from email.mime.text      import MIMEText        # Plain text body
-    from email.mime.base      import MIMEBase        # Binary attachment
-    from email                import encoders        # Base64 encoder for attachments
+    # import smtplib
+    # from email.mime.multipart import MIMEMultipart  # Email with multiple parts
+    # from email.mime.text      import MIMEText        # Plain text body
+    # from email.mime.base      import MIMEBase        # Binary attachment
+    # from email                import encoders        # Base64 encoder for attachments
 
     # MIMEMultipart is the envelope that holds text + attachments together
-    msg = MIMEMultipart()
-    msg["From"]    = SMTP_SENDER
-    msg["To"]      = EMAIL_TO
-    msg["Subject"] = EMAIL_SUBJECT
+    # msg = MIMEMultipart()
+    # msg["From"]    = SMTP_SENDER
+    # msg["To"]      = EMAIL_TO
+    # msg["Subject"] = EMAIL_SUBJECT
 
     # Attach the plain text body as the first part of the email
-    msg.attach(MIMEText(email_body, "plain"))
+    # msg.attach(MIMEText(email_body, "plain"))
 
     # Attach PDF and Excel files as binary attachments
-    for file_path in [pdf_path, excel_path]:
-        if not os.path.exists(file_path):
-            log.warning("send_email: file not found, skipping: %s", file_path)
-            print(f"  ⚠️  File not found: {file_path}")
-            continue
+    # for file_path in [pdf_path, excel_path]:
+        # if not os.path.exists(file_path):
+            # log.warning("send_email: file not found, skipping: %s", file_path)
+            # print(f"  ⚠️  File not found: {file_path}")
+            # continue
 
-        with open(file_path, "rb") as f:
-            part = MIMEBase("application", "octet-stream")  # Generic binary type
-            part.set_payload(f.read())   # Load raw file bytes into the part
+        # with open(file_path, "rb") as f:
+            # part = MIMEBase("application", "octet-stream")  # Generic binary type
+            # part.set_payload(f.read())   # Load raw file bytes into the part
 
         # Base64 encoding converts binary bytes to ASCII-safe text for email transport
-        encoders.encode_base64(part)
+        # encoders.encode_base64(part)
 
         # Content-Disposition tells the email client to show this as a download
-        part.add_header(
-            "Content-Disposition",
-            f"attachment; filename={os.path.basename(file_path)}"
-        )
-        msg.attach(part)
+        # part.add_header(
+            # "Content-Disposition",
+            # f"attachment; filename={os.path.basename(file_path)}"
+        # )
+        # msg.attach(part)
 
     # Connect and send via SMTP with TLS encryption
-    with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
-        server.ehlo()       # Introduce ourselves to the server
-        server.starttls()   # Upgrade connection to encrypted TLS
-        server.login(SMTP_SENDER, SMTP_PASS)
-        server.sendmail(SMTP_SENDER, EMAIL_TO.split(","), msg.as_string())
+    # with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
+        # server.ehlo()       # Introduce ourselves to the server
+        # server.starttls()   # Upgrade connection to encrypted TLS
+        # server.login(SMTP_SENDER, SMTP_PASS)
+        # server.sendmail(SMTP_SENDER, EMAIL_TO.split(","), msg.as_string())
 
-    log.info("send_email: sent via SMTP to %s", EMAIL_TO)
-    print(f"  ✅ Email sent via SMTP to: {EMAIL_TO}")
+    # log.info("send_email: sent via SMTP to %s", EMAIL_TO)
+    # print(f"  ✅ Email sent via SMTP to: {EMAIL_TO}")
 
 # =============================================================================
 # STEP 8 — MASTER PIPELINE ORCHESTRATOR
